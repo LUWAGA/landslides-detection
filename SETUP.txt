@@ -1,0 +1,60 @@
+# LANDSLIDE EWS DASHBOARD - SETUP INSTRUCTIONS
+
+## What you need
+- Python 3 installed on your Mac (already there on macOS)
+- Arduino connected by USB running the updated landslide_system.ino
+- The three files: dashboard.py, requirements.txt, and landslide_system.ino
+
+## Step 1 - Install Python libraries
+Open Terminal and run:
+    pip3 install flask pyserial
+
+## Step 2 - Upload the Arduino sketch
+Open landslide_system.ino in the Arduino IDE and upload it.
+(Disconnect GSM pins 10/11 during upload, reconnect after.)
+
+## Step 3 - Run the dashboard
+In Terminal, navigate to the folder containing dashboard.py:
+    cd /path/to/landslide_dashboard
+Then run:
+    python3 dashboard.py
+
+You will see:
+    Auto-detected port: /dev/cu.usbmodem141011
+    Listening on /dev/cu.usbmodem141011 at 9600 baud
+    Dashboard running at http://localhost:5000
+
+## Step 4 - Open the dashboard
+Open your browser and go to:
+    http://localhost:5000
+
+The dashboard auto-refreshes every 5 seconds.
+Readings are logged to the database every 60 seconds (from the Arduino).
+The live status updates on every Serial line.
+
+## What you will see
+- GREEN banner = SAFE
+- ORANGE banner = WATCH or WARNING
+- RED pulsing banner = DANGER
+- Four parameter cards showing values and whether each threshold is crossed
+- Weighted fusion score with explanation
+- Table of last 20 readings (every 60 seconds)
+- Alert log showing every stage change
+- Export button to download all data as CSV for Excel/report
+
+## Database
+All readings are saved to: landslide_ews.db (SQLite, in the same folder)
+This file persists between runs, so your data accumulates over time.
+You can open it with DB Browser for SQLite (free download) to view raw data.
+
+## If the port is not found
+Edit dashboard.py line 18:
+    SERIAL_PORT = '/dev/cu.usbmodem141011'   # put your actual port here
+Replace with your actual port name from Arduino IDE -> Tools -> Port.
+
+## For the presentation
+1. Plug in the Arduino
+2. Run: python3 dashboard.py
+3. Open http://localhost:5000 in a browser
+4. Full-screen the browser for the panel
+5. Trigger sensors and watch the dashboard update live
